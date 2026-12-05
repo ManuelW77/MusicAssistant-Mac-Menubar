@@ -20,4 +20,14 @@ public struct MediaItemInfo: Codable, Equatable, Sendable {
         self.mediaType = mediaType
         self.favorite = favorite
     }
+
+    // Seit MA 2.11 ist `favorite` `bool | None` und kommt als JSON-null, wenn
+    // der Nutzer nichts markiert hat (siehe Playlist.swift). null/false → false.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        itemId = try container.decode(String.self, forKey: .itemId)
+        provider = try container.decode(String.self, forKey: .provider)
+        mediaType = try container.decode(String.self, forKey: .mediaType)
+        favorite = (try? container.decodeIfPresent(Bool.self, forKey: .favorite)) ?? false
+    }
 }
