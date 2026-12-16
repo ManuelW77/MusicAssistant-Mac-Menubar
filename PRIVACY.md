@@ -2,11 +2,11 @@
 
 🇩🇪 [Deutsch](PRIVACY.de.md)
 
-_Last updated: August 16, 2026_
+_Last updated: December 16, 2026_
 
 ## Overview
 
-MA Menubar is a macOS menu bar client for your own [Music Assistant](https://www.music-assistant.io/) server. In short: **the app does not collect, transmit, or sell any personal data to the developer.** Everything you configure stays on your Mac, and the only network connections the app makes are (1) to the Music Assistant server *you* specify, and (2) an anonymous check against GitHub's public API for available updates.
+MA Menubar is a macOS menu bar client for your own [Music Assistant](https://www.music-assistant.io/) server. In short: **the app does not collect or sell any personal data and sends nothing to the developer on its own.** The only exception is feedback you actively submit (see "Feedback" below). Everything you configure stays on your Mac, and the only network connections the app makes are (1) to the Music Assistant server *you* specify, (2) an anonymous check against GitHub's public API for available updates, and (3) only when you actively send feedback, the developer's own feedback server.
 
 ## Data controller
 
@@ -33,17 +33,21 @@ The app opens a WebSocket connection to the server URL you configure and authent
 
 On launch, roughly every 24 hours, and whenever you click "Check for Updates" in Settings, the app sends an unauthenticated `GET` request to GitHub's public Releases API (`api.github.com`) to look up the latest available version number. No account information, device identifiers, or usage data are included beyond what any plain HTTP request inherently carries (e.g. your IP address, which is handled by GitHub's infrastructure, not the developer). See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement) for how GitHub itself handles that.
 
+### Feedback (only when you send it)
+
+Via "Send Feedback…" you can write to the developer. Only when you click "Send", the following is sent to the developer's own server (`kontakt.manuelw.de`): your message text, optionally a screenshot you attach and an email address you enter (so the developer can reply), optionally technical info (Music Assistant server version, connection status, type of the selected player — never server URL, token or player names; you can see and disable this before sending), plus the app and macOS version, Mac model, and a random installation ID (generated once, not derived from any device identifier; used for rate limiting and grouping messages from the same installation). Your IP address is only hashed and held briefly in memory for rate limiting; it is not stored. Completed feedback items are deleted 30 days after completion. Nothing is sent unless you submit the form.
+
 ### What the app does NOT do
 
 - No analytics, telemetry, or usage tracking
 - No advertising, ad identifiers, or ad networks
 - No account creation or sign-in with the developer
 - No crash reporting or third-party SDKs — the app has zero external code dependencies (see `Package.swift`)
-- No data of any kind is ever sent to the developer
+- No data is sent to the developer unless you actively submit feedback
 
 ## App Store "Privacy Nutrition Label"
 
-Consistent with the above, this app collects no data and can be declared as **"Data Not Collected"** under Apple's App Privacy details.
+Consistent with the above, apart from feedback you actively submit (user content, optional contact info and an identifier, used only to process your feedback and not for tracking), this app collects no data. Declare the feedback data accordingly in Apple's App Privacy details.
 
 ## Local network access
 
@@ -55,7 +59,7 @@ The app is not directed at children and does not knowingly collect data from any
 
 ## Your rights (GDPR / DSGVO)
 
-Because the developer does not collect or process any personal data, there is generally nothing on the developer's side to access, correct, or delete. The data you enter (server URL, access token, player selection) exists only on your own device, under your own control — you can change or delete it at any time in the app's Settings, or by uninstalling the app. If you have further questions about your rights under the GDPR, contact the developer using the email above.
+Apart from feedback you submit yourself (you can ask for its deletion via the email above, quoting your message), the developer does not collect or process any personal data, so there is generally nothing on the developer's side to access, correct, or delete. The data you enter (server URL, access token, player selection) exists only on your own device, under your own control — you can change or delete it at any time in the app's Settings, or by uninstalling the app. If you have further questions about your rights under the GDPR, contact the developer using the email above.
 
 ## Changes to this policy
 

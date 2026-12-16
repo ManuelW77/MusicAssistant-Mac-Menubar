@@ -8,8 +8,10 @@ import Foundation
 /// reines Swift-Dictionary umgeht das komplett und funktioniert identisch im
 /// nackten Executable (Xcode/`swift run`) wie im `make app`-Bundle.
 public enum L10n {
-    public enum Language: Sendable {
-        case de, en
+    /// Alle UI-Sprachen; RawValue = Sprachcode. Englisch ist der Fallback,
+    /// falls ein Tabelleneintrag für eine Sprache fehlt.
+    public enum Language: String, CaseIterable, Sendable {
+        case cs, da, de, en, es, fi, fr, hr, it, nb, nl, pl, pt, sk, sl, sv
     }
 
     public enum Key: String, CaseIterable, Sendable {
@@ -48,6 +50,9 @@ public enum L10n {
         case addToPlaylist
         case search
         case back
+
+        // PlayerPickerView / SettingsView (Beschriftung "Player")
+        case player
 
         // GroupVolumeView
         case groupVolume
@@ -118,6 +123,30 @@ public enum L10n {
 
         // UpdateNotifier (lokale Benachrichtigung)
         case updateAvailableTitle
+
+        // Feedback-Formular
+        case feedbackMenuItem
+        case feedbackWindowTitle
+        case feedbackTextLabel
+        case feedbackEmailLabel
+        case feedbackEmailHint
+        case feedbackEmailInvalid
+        case feedbackScreenshotLabel
+        case feedbackAttachView
+        case feedbackChooseImage
+        case feedbackRemoveImage
+        case feedbackAttachFailed
+        case feedbackAttachTech
+        case feedbackTechDetails
+        case feedbackTechNote
+        case feedbackSend
+        case feedbackThanks
+        case feedbackErrorUnavailable
+        case feedbackErrorRateLimited
+        case feedbackErrorTooLarge
+        case feedbackErrorInvalid
+        case feedbackErrorScreenshotHint
+        case feedbackErrorFailed
     }
 
     public static func text(_ key: Key, _ language: Language) -> String {
@@ -125,7 +154,7 @@ public enum L10n {
             assertionFailure("L10n: fehlender Eintrag für \(key)")
             return key.rawValue
         }
-        return language == .de ? entry.de : entry.en
+        return entry[language] ?? entry[.en] ?? key.rawValue
     }
 
     /// Ausschließlich für Stellen ohne AppState-Zugriff: die
