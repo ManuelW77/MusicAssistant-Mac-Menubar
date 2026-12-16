@@ -36,8 +36,7 @@ struct FeedbackView: View {
         FeedbackTechnicalInfo.block(
             serverVersion: appState.serverInfo?.serverVersion,
             connectionStatus: appState.connectionStatus,
-            playerType: appState.selectedPlayer?.type,
-            language: .en
+            playerType: appState.selectedPlayer?.type
         )
     }
 

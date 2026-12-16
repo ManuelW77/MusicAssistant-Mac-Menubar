@@ -170,8 +170,8 @@ public struct FeedbackClient: Sendable {
 /// Technische Infos, die nur mit Zustimmung an den Text angehängt werden.
 /// Enthält NIE Server-URL, Token oder Player-Namen.
 public enum FeedbackTechnicalInfo {
-    public static func block(serverVersion: String?, connectionStatus: ConnectionStatus, playerType: String?, language: L10n.Language) -> String {
-        let unknown = language == .de ? "unbekannt" : "unknown"
+    public static func block(serverVersion: String?, connectionStatus: ConnectionStatus, playerType: String?) -> String {
+        let unknown = "unknown"
         let status: String
         switch connectionStatus {
         case .disconnected: status = "disconnected"

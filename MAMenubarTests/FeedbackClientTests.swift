@@ -78,7 +78,7 @@ struct FeedbackClientTests {
 
     @Test("Technische Infos: kein Token/URL, Gesamtlänge ≤ 5000")
     func technicalInfoCombine() {
-        let block = FeedbackTechnicalInfo.block(serverVersion: "2.5.0", connectionStatus: .connected, playerType: "player", language: .en)
+        let block = FeedbackTechnicalInfo.block(serverVersion: "2.5.0", connectionStatus: .connected, playerType: "player")
         #expect(block.contains("2.5.0"))
         let long = String(repeating: "a", count: 5000)
         #expect(FeedbackTechnicalInfo.combine(text: long, block: block).count <= FeedbackClient.maxTextLength)

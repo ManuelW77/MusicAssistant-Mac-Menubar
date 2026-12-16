@@ -30,10 +30,10 @@ struct SettingsView: View {
                 .tabItem { Label(appState.t(.generalTabLabel), systemImage: "gearshape") }
 
             serverTab
-                .tabItem { Label("Server", systemImage: "server.rack") } // "Server" ist DE/EN identisch
+                .tabItem { Label("Server", systemImage: "server.rack") } // "Server" ist in allen Sprachen identisch
 
             playerTab
-                .tabItem { Label("Player", systemImage: "hifispeaker") } // "Player" ist DE/EN identisch
+                .tabItem { Label(appState.t(.player), systemImage: "hifispeaker") }
         }
         .frame(width: 440, height: 420)
         .onAppear {
@@ -68,11 +68,15 @@ struct SettingsView: View {
     }
 
     private func languageDisplayName(_ language: AppLanguage) -> String {
-        switch language {
-        case .de: return "Deutsch"
-        case .en: return "English"
-        case .system: return appState.t(.systemLanguageOption)
-        }
+        language.nativeName ?? appState.t(.systemLanguageOption)
+    }
+
+    /// "Systemsprache" zuerst, danach alle Sprachen alphabetisch nach Eigenname.
+    private var sortedLanguages: [AppLanguage] {
+        let named = AppLanguage.allCases
+            .filter { $0 != .system }
+            .sorted { languageDisplayName($0).localizedCaseInsensitiveCompare(languageDisplayName($1)) == .orderedAscending }
+        return [.system] + named
     }
 
     private var generalTab: some View {
@@ -80,7 +84,7 @@ struct SettingsView: View {
             Section {
                 Toggle(appState.t(.startAtLogin), isOn: launchAtLoginBinding)
                 Picker(appState.t(.languageLabel), selection: languageBinding) {
-                    ForEach(AppLanguage.allCases, id: \.self) { language in
+                    ForEach(sortedLanguages, id: \.self) { language in
                         Text(languageDisplayName(language)).tag(language)
                     }
                 }

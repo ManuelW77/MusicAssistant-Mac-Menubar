@@ -15,7 +15,7 @@ struct PlayerPickerView: View {
                 .font(.caption)
                 .foregroundStyle(.secondary)
         } else {
-            Picker("Player", selection: Binding(
+            Picker(appState.t(.player), selection: Binding(
                 get: { appState.selectedPlayerID },
                 // Über AppState, damit die Wahl als bewusst manuell markiert
                 // wird und die playback-getriebene Auto-Vorauswahl sie nicht
