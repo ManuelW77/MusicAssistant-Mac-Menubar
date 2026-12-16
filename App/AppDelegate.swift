@@ -1,4 +1,5 @@
 import AppKit
+import ScreenCaptureKit
 import SwiftUI
 import UserNotifications
 import MAMenubarLib
@@ -53,6 +54,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appState.start()
         appState.startUpdateChecks()
         setupStatusItem()
+        FeedbackWindowController.shared.configure(appState: appState) { [weak self] in
+            await self?.captureAppView()
+        }
         openSettingsWindowIfNeeded()
 
         // Nach Mac-Schlaf ist die TCP-Verbindung oft lautlos tot (kein Close-
@@ -231,6 +235,49 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         closePopover()
     }
 
+    /// Bild der Popover-Ansicht für das Feedback-Formular — ohne
+    /// Bildschirmaufnahme-Berechtigung: `SCShareableContent.currentProcess`
+    /// liefert nur die eigenen Fenster und braucht laut Apple keine
+    /// TCC-Freigabe. `cacheDisplay`/Offscreen-Rendering taugt hier nicht:
+    /// SwiftUI-Inhalte (Text, Cover, Glass) kamen dabei weiß/leer heraus.
+    /// Ist das Popover zu, wird es kurz geöffnet, abfotografiert und wieder
+    /// geschlossen.
+    func captureAppView() async -> NSImage? {
+        guard let popover else { return nil }
+        let wasShown = popover.isShown
+        if !wasShown {
+            togglePopover()
+            // Rendern abwarten (Cover laden, Glass-Effekte).
+            try? await Task.sleep(for: .milliseconds(700))
+        }
+        defer {
+            if !wasShown {
+                closePopover()
+                FeedbackWindowController.shared.show()
+            }
+        }
+        guard let window = popover.contentViewController?.view.window else { return nil }
+        do {
+            let content = try await SCShareableContent.currentProcess
+            guard let scWindow = content.windows.first(where: { $0.windowID == CGWindowID(window.windowNumber) }) else {
+                print("[Feedback] Popover-Fenster nicht in SCShareableContent.currentProcess gefunden")
+                return nil
+            }
+            let filter = SCContentFilter(desktopIndependentWindow: scWindow)
+            let config = SCStreamConfiguration()
+            let scale = CGFloat(filter.pointPixelScale)
+            config.width = Int(filter.contentRect.width * scale)
+            config.height = Int(filter.contentRect.height * scale)
+            config.ignoreShadowsSingleWindow = true
+            config.showsCursor = false
+            let cgImage = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
+            return NSImage(cgImage: cgImage, size: filter.contentRect.size)
+        } catch {
+            print("[Feedback] Popover-Aufnahme fehlgeschlagen: \(error)")
+            return nil
+        }
+    }
+
     private func showContextMenu() {
         // NSMenu + der klassische `sendAction(Selector(("showSettingsWindow:")))`-
         // Trick wird von neueren macOS-Versionen für das Öffnen der Settings-
@@ -239,6 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // ein natives NSMenu, dadurch funktioniert SettingsLink korrekt.
         let menu = NSHostingMenu(rootView: ContextMenuContent(
             settingsLabel: appState.t(.settingsEllipsis),
+            feedbackLabel: appState.t(.feedbackMenuItem),
             quitLabel: appState.t(.quit)
         ))
 
@@ -300,11 +348,21 @@ private struct ContextMenuContent: View {
     // fehlschlagen. Da das Menü bei jedem Rechtsklick neu gebaut wird
     // (kein persistenter View wie das Popover), ist das unproblematisch.
     let settingsLabel: String
+    let feedbackLabel: String
     let quitLabel: String
 
     var body: some View {
         SettingsLink {
             Text(settingsLabel)
+        }
+        Button(feedbackLabel) {
+            // Aktionen direkt im NSMenu-Tracking werden von AppKit geschluckt
+            // (siehe CLAUDE.md) — daher erst nach dem Menü-Tracking öffnen.
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    FeedbackWindowController.shared.show()
+                }
+            }
         }
         Divider()
         Button(quitLabel) {

@@ -96,6 +96,10 @@ struct SettingsView: View {
                 LabeledContent("Version", value: appVersion)
                 LabeledContent(appState.t(.developer), value: "Manuel Weiser")
                 Link(appState.t(.githubRepo), destination: Self.repositoryURL)
+                Button(appState.t(.feedbackMenuItem)) {
+                    FeedbackWindowController.shared.show()
+                }
+                .buttonStyle(.glass)
 
                 // Im Mac-App-Store-Build (MAS_BUILD) übernimmt der Store die
                 // Update-Benachrichtigung — ein eigener Update-Check/Prompt

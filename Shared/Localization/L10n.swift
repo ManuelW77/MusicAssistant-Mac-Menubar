@@ -118,6 +118,30 @@ public enum L10n {
 
         // UpdateNotifier (lokale Benachrichtigung)
         case updateAvailableTitle
+
+        // Feedback-Formular
+        case feedbackMenuItem
+        case feedbackWindowTitle
+        case feedbackTextLabel
+        case feedbackEmailLabel
+        case feedbackEmailHint
+        case feedbackEmailInvalid
+        case feedbackScreenshotLabel
+        case feedbackAttachView
+        case feedbackChooseImage
+        case feedbackRemoveImage
+        case feedbackAttachFailed
+        case feedbackAttachTech
+        case feedbackTechDetails
+        case feedbackTechNote
+        case feedbackSend
+        case feedbackThanks
+        case feedbackErrorUnavailable
+        case feedbackErrorRateLimited
+        case feedbackErrorTooLarge
+        case feedbackErrorInvalid
+        case feedbackErrorScreenshotHint
+        case feedbackErrorFailed
     }
 
     public static func text(_ key: Key, _ language: Language) -> String {

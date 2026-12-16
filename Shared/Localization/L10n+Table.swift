@@ -99,5 +99,28 @@ extension L10n {
         .quit: (de: "Beenden", en: "Quit"),
 
         .updateAvailableTitle: (de: "Update verfügbar", en: "Update Available"),
+
+        .feedbackMenuItem: (de: "Feedback senden…", en: "Send Feedback…"),
+        .feedbackWindowTitle: (de: "Feedback", en: "Feedback"),
+        .feedbackTextLabel: (de: "Deine Nachricht", en: "Your message"),
+        .feedbackEmailLabel: (de: "Kontakt-Mail (optional)", en: "Contact email (optional)"),
+        .feedbackEmailHint: (de: "Damit ich dir antworten kann.", en: "So I can reply to you."),
+        .feedbackEmailInvalid: (de: "Bitte eine gültige E-Mail-Adresse eingeben.", en: "Please enter a valid email address."),
+        .feedbackScreenshotLabel: (de: "Screenshot (optional)", en: "Screenshot (optional)"),
+        .feedbackAttachView: (de: "Ansicht der App anhängen", en: "Attach app view"),
+        .feedbackChooseImage: (de: "Bild wählen…", en: "Choose Image…"),
+        .feedbackRemoveImage: (de: "Bild entfernen", en: "Remove image"),
+        .feedbackAttachFailed: (de: "Bild konnte nicht erstellt werden.", en: "Could not create the image."),
+        .feedbackAttachTech: (de: "Technische Infos anhängen", en: "Attach technical info"),
+        .feedbackTechDetails: (de: "Was wird gesendet?", en: "What will be sent?"),
+        .feedbackTechNote: (de: "Nie enthalten: Server-URL, Token, Player-Namen.", en: "Never included: server URL, token, player names."),
+        .feedbackSend: (de: "Senden", en: "Send"),
+        .feedbackThanks: (de: "Danke! Dein Feedback ist angekommen.", en: "Thanks! Your feedback has arrived."),
+        .feedbackErrorUnavailable: (de: "Feedback ist derzeit nicht verfügbar.", en: "Feedback is currently unavailable."),
+        .feedbackErrorRateLimited: (de: "Zu viele Meldungen. Bitte später erneut versuchen.", en: "Too many messages. Please try again later."),
+        .feedbackErrorTooLarge: (de: "Der Screenshot ist zu groß.", en: "The screenshot is too large."),
+        .feedbackErrorInvalid: (de: "Eingabe ungültig. Bitte prüfen.", en: "Invalid input. Please check."),
+        .feedbackErrorScreenshotHint: (de: "Du kannst es ohne Screenshot erneut senden.", en: "You can try again without the screenshot."),
+        .feedbackErrorFailed: (de: "Senden fehlgeschlagen, bitte später erneut versuchen.", en: "Sending failed, please try again later."),
     ]
 }

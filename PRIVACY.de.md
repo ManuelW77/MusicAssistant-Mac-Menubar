@@ -2,11 +2,11 @@
 
 🇬🇧 [English](PRIVACY.md)
 
-_Stand: 16. August 2026_
+_Stand: 16. Dezember 2026_
 
 ## Überblick
 
-MA Menubar ist ein macOS-Menüleisten-Client für deinen eigenen [Music Assistant](https://www.music-assistant.io/)-Server. Kurz gesagt: **Die App erhebt, überträgt oder verkauft keinerlei personenbezogene Daten an den Entwickler.** Alles, was du konfigurierst, verbleibt auf deinem Mac. Die einzigen Netzwerkverbindungen, die die App aufbaut, sind (1) die Verbindung zu dem Music-Assistant-Server, den *du* angibst, und (2) eine anonyme Abfrage bei der öffentlichen API von GitHub, um auf verfügbare Updates zu prüfen.
+MA Menubar ist ein macOS-Menüleisten-Client für deinen eigenen [Music Assistant](https://www.music-assistant.io/)-Server. Kurz gesagt: **Die App erhebt oder verkauft keinerlei personenbezogene Daten und sendet von sich aus nichts an den Entwickler.** Einzige Ausnahme ist Feedback, das du aktiv absendest (siehe „Feedback“ unten). Alles, was du konfigurierst, verbleibt auf deinem Mac. Die einzigen Netzwerkverbindungen, die die App aufbaut, sind (1) die Verbindung zu dem Music-Assistant-Server, den *du* angibst, (2) eine anonyme Abfrage bei der öffentlichen API von GitHub, um auf verfügbare Updates zu prüfen, und (3) nur wenn du aktiv Feedback sendest, der eigene Feedback-Server des Entwicklers.
 
 ## Verantwortlicher
 
@@ -33,17 +33,21 @@ Die App baut eine WebSocket-Verbindung zu der von dir konfigurierten Server-URL 
 
 Beim Start, etwa alle 24 Stunden sowie beim Klick auf "Nach Updates suchen" in den Einstellungen sendet die App eine unauthentifizierte `GET`-Anfrage an die öffentliche Releases-API von GitHub (`api.github.com`), um die aktuell verfügbare Versionsnummer abzufragen. Dabei werden keine Konto-, Geräte- oder Nutzungsdaten übermittelt, abgesehen von dem, was jede HTTP-Anfrage grundsätzlich mit sich bringt (z. B. deine IP-Adresse, die von der Infrastruktur GitHubs verarbeitet wird, nicht vom Entwickler). Siehe dazu die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 
+### Feedback (nur wenn du es sendest)
+
+Über „Feedback senden…“ kannst du dem Entwickler schreiben. Erst wenn du auf „Senden“ klickst, werden folgende Daten an den eigenen Server des Entwicklers (`kontakt.manuelw.de`) gesendet: dein Nachrichtentext, optional ein von dir angehängter Screenshot und eine von dir eingegebene E-Mail-Adresse (damit der Entwickler antworten kann), optional technische Infos (Music-Assistant-Server-Version, Verbindungsstatus, Typ des gewählten Players — nie Server-URL, Token oder Player-Namen; du siehst das vor dem Senden und kannst es abschalten), außerdem App- und macOS-Version, Mac-Modell und eine zufällige Installations-ID (einmal erzeugt, nicht aus Gerätekennungen abgeleitet; dient dem Rate-Limit und dem Zusammenfassen von Meldungen derselben Installation). Deine IP-Adresse wird nur gehasht und kurzzeitig im Arbeitsspeicher für das Rate-Limit gehalten, nicht gespeichert. Erledigte Meldungen werden 30 Tage nach Abschluss gelöscht. Ohne Absenden des Formulars wird nichts gesendet.
+
 ### Was die App NICHT tut
 
 - Keine Analytics, Telemetrie oder Nutzungsverfolgung
 - Keine Werbung, Werbe-IDs oder Werbenetzwerke
 - Keine Kontoerstellung oder Anmeldung beim Entwickler
 - Kein Crash-Reporting und keine Drittanbieter-SDKs — die App hat keinerlei externe Code-Abhängigkeiten (siehe `Package.swift`)
-- Es werden zu keinem Zeitpunkt Daten an den Entwickler übertragen
+- Es werden keine Daten an den Entwickler übertragen, außer du sendest aktiv Feedback
 
 ## App-Store-"Datenschutz-Kennzeichnung" (Privacy Nutrition Label)
 
-Entsprechend dem oben Beschriebenen erhebt diese App keinerlei Daten und kann in Apples App-Privacy-Angaben als **"Keine Daten erfasst"** deklariert werden.
+Entsprechend dem oben Beschriebenen erhebt diese App — abgesehen von Feedback, das du aktiv absendest (Nutzerinhalte, optionale Kontaktdaten und eine Kennung, nur zur Bearbeitung deines Feedbacks, nicht zum Tracking) — keine Daten. Diese Feedback-Daten sind in Apples App-Privacy-Angaben entsprechend zu deklarieren.
 
 ## Zugriff auf das lokale Netzwerk
 
@@ -55,7 +59,7 @@ Die App richtet sich nicht an Kinder und erhebt wissentlich keine Daten von irge
 
 ## Deine Rechte (DSGVO)
 
-Da der Entwickler keinerlei personenbezogene Daten erhebt oder verarbeitet, gibt es auf Seiten des Entwicklers grundsätzlich nichts einzusehen, zu berichtigen oder zu löschen. Die von dir eingegebenen Daten (Server-URL, Zugriffstoken, Player-Auswahl) existieren ausschließlich auf deinem eigenen Gerät unter deiner eigenen Kontrolle — du kannst sie jederzeit in den Einstellungen der App ändern oder löschen, oder durch Deinstallation der App entfernen. Bei weiteren Fragen zu deinen Rechten nach der DSGVO kannst du den Entwickler über die oben genannte E-Mail-Adresse kontaktieren.
+Abgesehen von Feedback, das du selbst absendest (Löschung auf Anfrage per E-Mail oben möglich), erhebt oder verarbeitet der Entwickler keine personenbezogenen Daten, daher gibt es auf Seiten des Entwicklers grundsätzlich nichts einzusehen, zu berichtigen oder zu löschen. Die von dir eingegebenen Daten (Server-URL, Zugriffstoken, Player-Auswahl) existieren ausschließlich auf deinem eigenen Gerät unter deiner eigenen Kontrolle — du kannst sie jederzeit in den Einstellungen der App ändern oder löschen, oder durch Deinstallation der App entfernen. Bei weiteren Fragen zu deinen Rechten nach der DSGVO kannst du den Entwickler über die oben genannte E-Mail-Adresse kontaktieren.
 
 ## Änderungen dieser Erklärung
 
