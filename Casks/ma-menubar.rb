@@ -1,6 +1,6 @@
 cask "ma-menubar" do
-  version "1.6.2"
-  sha256 "058051c7cbd8356eb97a474a678cb9245c5678d8bff59a64bcbe499e8bac119a"
+  version "1.6.3"
+  sha256 "c3ccbcff24072d6bc3adf83c616c87845b22e06c8411936e9bdc6a20571d78b7"
 
   url "https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/download/v#{version}/MA-Menubar-v#{version}.dmg"
   name "MA Menubar"
