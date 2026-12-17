@@ -51,19 +51,9 @@ On first launch, right-click the menu bar icon → "Settings…":
 
 Server URL, access token, player whitelist, and language live in `UserDefaults` (deliberately not in the Keychain — the unavoidable "app wants to access your keychain" dialog on the very first save was traded away in favor of a friction-free first run; the token sits unencrypted on disk as a result).
 
-## Installation
-
-### Via DMG download
-
-Download the latest version from the [GitHub releases page](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) (`MA-Menubar-vX.Y.Z.dmg`), open it, and drag "MA Menubar.app" into `/Applications`. The DMG is signed and notarized by Apple — no Gatekeeper right-click workaround needed.
-
 ## Updates
 
 The app checks for new releases automatically every 24 hours and once on launch (against the GitHub Releases API), and also on demand via the "Check for Updates" button in Settings → General. If a newer version is found, you get a native macOS notification (click it to jump straight to Settings) and it's also shown there as a "Version X.Y.Z available" link — you're only notified once per version, not on every background check. The app never downloads or installs anything by itself.
-
-How you actually get the new version depends on how you installed it:
-
-- **DMG**: download the new `.dmg` from the [releases page](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) and replace the app in `/Applications` as described above.
 
 ## Requirements
 
