@@ -104,7 +104,7 @@ appstore:
 	productbuild --component "$(MAS_APP_BUNDLE)" /Applications --sign "$(MAS_INSTALLER_SIGN_IDENTITY)" "$(MAS_PKG_PATH)"
 	@echo "Fertig: $(MAS_PKG_PATH) — Upload z.B. via: xcrun altool --upload-app -f \"$(MAS_PKG_PATH)\" -t macos -u <Apple-ID> -p <App-spezifisches-Passwort>"
 
-# Version bumpen (Standard: patch) und Release via GitHub Actions anstoßen.
+# Version bumpen (Standard: patch) und Tag pushen (kein CI-Build mehr).
 # Nur vom main-Branch aus lauffähig, siehe scripts/release.sh.
 #   make release            # Patch-Bump
 #   make release BUMP=minor # Minor-Bump
