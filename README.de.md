@@ -57,16 +57,6 @@ Server-URL, Access-Token, Player-Whitelist und Sprache liegen in `UserDefaults` 
 
 Die aktuellste Version von der [GitHub-Releases-Seite](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) herunterladen (`MA-Menubar-vX.Y.Z.dmg`), öffnen und „MA Menubar.app" nach `/Applications` ziehen. Das DMG ist signiert und bei Apple notarisiert — kein Gatekeeper-Rechtsklick-Umweg nötig.
 
-### Per Homebrew
-
-```
-brew tap ManuelW77/musicassistant-mac-menubar https://github.com/ManuelW77/MusicAssistant-Mac-Menubar
-brew trust manuelw77/musicassistant-mac-menubar
-brew install --cask ma-menubar
-```
-
-Die Cask-Formel (`Casks/ma-menubar.rb`) liegt bewusst im Hauptrepo statt in einem separaten `homebrew-*`-Tap-Repo — dafür ist beim `brew tap` die volle Repo-URL statt der Kurzform nötig. Sie wird bei jedem Release automatisch auf die neue Version/den neuen SHA256 aktualisiert (`.github/workflows/release.yml`).
-
 ## Updates
 
 Die App prüft automatisch alle 24 Stunden sowie einmal beim Start gegen die GitHub-Releases-API, ob eine neue Version verfügbar ist, zusätzlich auf Wunsch über den Button „Nach Updates suchen“ in Einstellungen → Allgemein. Wird eine neuere Version gefunden, gibt es dafür eine native macOS-Benachrichtigung (Klick darauf öffnet direkt die Einstellungen), zusätzlich erscheint dort weiterhin ein Link „Version X.Y.Z verfügbar“ — benachrichtigt wird nur einmal pro Version, nicht bei jedem Hintergrund-Check erneut. Die App lädt oder installiert nie von sich aus etwas.
@@ -74,7 +64,6 @@ Die App prüft automatisch alle 24 Stunden sowie einmal beim Start gegen die Git
 Wie man tatsächlich an die neue Version kommt, hängt von der Installationsart ab:
 
 - **DMG**: das neue `.dmg` von der [Releases-Seite](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) herunterladen und die App wie oben beschrieben in `/Applications` ersetzen.
-- **Homebrew**: `brew update` aktualisiert die Tap-Metadaten (u.a. `Casks/ma-menubar.rb`), danach installiert `brew upgrade --cask ma-menubar` die neue Version. `brew update` allein aktualisiert nichts — Homebrew hat standardmäßig keinen automatischen Hintergrund-Updater, das muss manuell ausgeführt (oder selbst per Cron/Launchd eingerichtet) werden.
 
 ## Voraussetzungen
 

@@ -57,16 +57,6 @@ Server URL, access token, player whitelist, and language live in `UserDefaults` 
 
 Download the latest version from the [GitHub releases page](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) (`MA-Menubar-vX.Y.Z.dmg`), open it, and drag "MA Menubar.app" into `/Applications`. The DMG is signed and notarized by Apple — no Gatekeeper right-click workaround needed.
 
-### Via Homebrew
-
-```
-brew tap ManuelW77/musicassistant-mac-menubar https://github.com/ManuelW77/MusicAssistant-Mac-Menubar
-brew trust manuelw77/musicassistant-mac-menubar
-brew install --cask ma-menubar
-```
-
-The cask formula (`Casks/ma-menubar.rb`) lives deliberately in the main repo rather than a separate `homebrew-*` tap repo — that's why `brew tap` needs the full repo URL instead of the short form. It's automatically updated to the new version/SHA256 on every release (`.github/workflows/release.yml`).
-
 ## Updates
 
 The app checks for new releases automatically every 24 hours and once on launch (against the GitHub Releases API), and also on demand via the "Check for Updates" button in Settings → General. If a newer version is found, you get a native macOS notification (click it to jump straight to Settings) and it's also shown there as a "Version X.Y.Z available" link — you're only notified once per version, not on every background check. The app never downloads or installs anything by itself.
@@ -74,7 +64,6 @@ The app checks for new releases automatically every 24 hours and once on launch 
 How you actually get the new version depends on how you installed it:
 
 - **DMG**: download the new `.dmg` from the [releases page](https://github.com/ManuelW77/MusicAssistant-Mac-Menubar/releases/latest) and replace the app in `/Applications` as described above.
-- **Homebrew**: `brew update` refreshes the tap metadata (incl. `Casks/ma-menubar.rb`), then `brew upgrade --cask ma-menubar` installs the new version. `brew update` alone does not upgrade anything — Homebrew has no automatic background updater by default, so this has to be run manually (or scheduled yourself).
 
 ## Requirements
 
