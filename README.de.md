@@ -20,7 +20,6 @@ Natives macOS-Menüleisten-Tool für [Music Assistant](https://www.music-assista
 - Settings-Dialog zum Einstellen von Server-URL, Access-Token, einer Whitelist der wählbaren MA-Player, „Bei Anmeldung starten" sowie der App-Sprache.
 - Mehrsprachig (Deutsch/Englisch): folgt automatisch der Systemsprache (Fallback Englisch), in den Einstellungen manuell überschreibbar.
 - Automatischer Reconnect mit Backoff, Live-Updates über die MA-WebSocket-Events (kein Polling), Verbindungsstatus-Anzeige im Popover.
-- Automatische Prüfung auf neue Versionen (GitHub Releases).
 - Reine Menüleisten-App ohne Dock-Icon (`LSUIElement`).
 
 ## Suche
@@ -37,7 +36,7 @@ Der zweite Tab listet alle Playlists der eigenen Bibliothek direkt auf, ohne ein
 
 Beim ersten Start über Rechtsklick auf das Menüleisten-Icon → „Einstellungen…":
 
-1. **Tab „Allgemein"**: optional „Bei Anmeldung starten" aktivieren (nutzt `SMAppService.mainApp` — funktioniert nur aus einem echten `.app`-Bundle, nicht aus dem rohen Debug-Build). App-Sprache wählen (Systemsprache / Deutsch / English). Zeigt außerdem aktuelle Version, Entwickler und GitHub-Link, und prüft beim Öffnen automatisch (sowie über „Nach Updates suchen") gegen die GitHub-Releases-API, ob eine neuere Version verfügbar ist.
+1. **Tab „Allgemein"**: optional „Bei Anmeldung starten" aktivieren (nutzt `SMAppService.mainApp` — funktioniert nur aus einem echten `.app`-Bundle, nicht aus dem rohen Debug-Build). App-Sprache wählen (Systemsprache / Deutsch / English). Zeigt außerdem aktuelle Version, Entwickler und GitHub-Link.
 
    <img src="Screenshots/SCR-20260809-jpnk.png" alt="Einstellungen – Allgemein" width="360">
 
@@ -50,10 +49,6 @@ Beim ersten Start über Rechtsklick auf das Menüleisten-Icon → „Einstellung
    <img src="Screenshots/SCR-20260809-jpwr.png" alt="Einstellungen – Player" width="360">
 
 Server-URL, Access-Token, Player-Whitelist und Sprache liegen in `UserDefaults` (bewusst nicht in der Keychain — der dafür beim allerersten Speichern unvermeidbare "App möchte auf deinen Schlüsselbund zugreifen"-Dialog wurde zugunsten einer reibungslosen Ersteinrichtung vermieden; der Token liegt dadurch unverschlüsselt auf der Platte).
-
-## Updates
-
-Die App prüft automatisch alle 24 Stunden sowie einmal beim Start gegen die GitHub-Releases-API, ob eine neue Version verfügbar ist, zusätzlich auf Wunsch über den Button „Nach Updates suchen“ in Einstellungen → Allgemein. Wird eine neuere Version gefunden, gibt es dafür eine native macOS-Benachrichtigung (Klick darauf öffnet direkt die Einstellungen), zusätzlich erscheint dort weiterhin ein Link „Version X.Y.Z verfügbar“ — benachrichtigt wird nur einmal pro Version, nicht bei jedem Hintergrund-Check erneut. Die App lädt oder installiert nie von sich aus etwas.
 
 ## Voraussetzungen
 

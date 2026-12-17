@@ -20,7 +20,6 @@ A native macOS menu bar client for [Music Assistant](https://www.music-assistant
 - Settings dialog for server URL, access token, a whitelist of selectable MA players, "Start at Login", and the app language.
 - Multi-language (German/English): follows the system language automatically (falls back to English), overridable manually in Settings.
 - Automatic reconnect with backoff, live updates via MA WebSocket events (no polling), connection status indicator in the popover.
-- Automatic check for new releases (GitHub Releases).
 - Pure menu bar app with no Dock icon (`LSUIElement`).
 
 ## Search
@@ -37,7 +36,7 @@ The second tab lists all your library playlists directly, without typing a query
 
 On first launch, right-click the menu bar icon → "Settings…":
 
-1. **"General" tab**: optionally enable "Start at Login" (uses `SMAppService.mainApp` — only works from a real `.app` bundle, not from the raw debug build). Choose the app language (System / Deutsch / English). Also shows the current version, developer, and GitHub link, and automatically checks (on open, and via "Check for Updates") against the GitHub Releases API whether a newer version is available.
+1. **"General" tab**: optionally enable "Start at Login" (uses `SMAppService.mainApp` — only works from a real `.app` bundle, not from the raw debug build). Choose the app language (System / Deutsch / English). Also shows the current version, developer, and GitHub link.
 
    <img src="Screenshots/SCR-20260809-jpnk.png" alt="Settings – General" width="360">
 
@@ -50,10 +49,6 @@ On first launch, right-click the menu bar icon → "Settings…":
    <img src="Screenshots/SCR-20260809-jpwr.png" alt="Settings – Player" width="360">
 
 Server URL, access token, player whitelist, and language live in `UserDefaults` (deliberately not in the Keychain — the unavoidable "app wants to access your keychain" dialog on the very first save was traded away in favor of a friction-free first run; the token sits unencrypted on disk as a result).
-
-## Updates
-
-The app checks for new releases automatically every 24 hours and once on launch (against the GitHub Releases API), and also on demand via the "Check for Updates" button in Settings → General. If a newer version is found, you get a native macOS notification (click it to jump straight to Settings) and it's also shown there as a "Version X.Y.Z available" link — you're only notified once per version, not on every background check. The app never downloads or installs anything by itself.
 
 ## Requirements
 
