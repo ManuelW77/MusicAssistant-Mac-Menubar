@@ -2,11 +2,11 @@
 
 🇩🇪 [Deutsch](PRIVACY.de.md)
 
-_Last updated: December 16, 2026_
+_Last updated: December 17, 2026_
 
 ## Overview
 
-MA Menubar is a macOS menu bar client for your own [Music Assistant](https://www.music-assistant.io/) server. In short: **the app does not collect or sell any personal data and sends nothing to the developer on its own.** The only exception is feedback you actively submit (see "Feedback" below). Everything you configure stays on your Mac, and the only network connections the app makes are (1) to the Music Assistant server *you* specify, (2) an anonymous check against GitHub's public API for available updates, and (3) only when you actively send feedback, the developer's own feedback server.
+MA Menubar is a macOS menu bar client for your own [Music Assistant](https://www.music-assistant.io/) server. In short: **the app does not collect or sell any personal data and sends nothing to the developer on its own.** The only exception is feedback you actively submit (see "Feedback" below). Everything you configure stays on your Mac, and the only network connections the app makes are (1) to the Music Assistant server *you* specify and (2), only when you actively send feedback, to the developer's own feedback server.
 
 ## Data controller
 
@@ -28,10 +28,6 @@ This data is stored locally on your Mac via `UserDefaults` and is never transmit
 ### Connection to your Music Assistant server
 
 The app opens a WebSocket connection to the server URL you configure and authenticates with the access token you provide, in order to display cover art/track info and send playback commands (play/pause, skip, volume, playlists, search, etc.). This server is operated by you (or a third party of your choosing) — it is not operated by, and not accessible to, the developer. Any data handled by that server is governed by however that server is configured, not by this policy.
-
-### Update checks
-
-On launch, roughly every 24 hours, and whenever you click "Check for Updates" in Settings, the app sends an unauthenticated `GET` request to GitHub's public Releases API (`api.github.com`) to look up the latest available version number. No account information, device identifiers, or usage data are included beyond what any plain HTTP request inherently carries (e.g. your IP address, which is handled by GitHub's infrastructure, not the developer). See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement) for how GitHub itself handles that.
 
 ### Feedback (only when you send it)
 

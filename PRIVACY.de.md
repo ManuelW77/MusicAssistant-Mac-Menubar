@@ -2,11 +2,11 @@
 
 🇬🇧 [English](PRIVACY.md)
 
-_Stand: 16. Dezember 2026_
+_Stand: 17. Dezember 2026_
 
 ## Überblick
 
-MA Menubar ist ein macOS-Menüleisten-Client für deinen eigenen [Music Assistant](https://www.music-assistant.io/)-Server. Kurz gesagt: **Die App erhebt oder verkauft keinerlei personenbezogene Daten und sendet von sich aus nichts an den Entwickler.** Einzige Ausnahme ist Feedback, das du aktiv absendest (siehe „Feedback“ unten). Alles, was du konfigurierst, verbleibt auf deinem Mac. Die einzigen Netzwerkverbindungen, die die App aufbaut, sind (1) die Verbindung zu dem Music-Assistant-Server, den *du* angibst, (2) eine anonyme Abfrage bei der öffentlichen API von GitHub, um auf verfügbare Updates zu prüfen, und (3) nur wenn du aktiv Feedback sendest, der eigene Feedback-Server des Entwicklers.
+MA Menubar ist ein macOS-Menüleisten-Client für deinen eigenen [Music Assistant](https://www.music-assistant.io/)-Server. Kurz gesagt: **Die App erhebt oder verkauft keinerlei personenbezogene Daten und sendet von sich aus nichts an den Entwickler.** Einzige Ausnahme ist Feedback, das du aktiv absendest (siehe „Feedback“ unten). Alles, was du konfigurierst, verbleibt auf deinem Mac. Die einzigen Netzwerkverbindungen, die die App aufbaut, sind (1) die Verbindung zu dem Music-Assistant-Server, den *du* angibst, und (2) nur wenn du aktiv Feedback sendest, der eigene Feedback-Server des Entwicklers.
 
 ## Verantwortlicher
 
@@ -28,10 +28,6 @@ Diese Daten werden lokal auf deinem Mac über `UserDefaults` gespeichert und nie
 ### Verbindung zu deinem Music-Assistant-Server
 
 Die App baut eine WebSocket-Verbindung zu der von dir konfigurierten Server-URL auf und authentifiziert sich mit dem von dir angegebenen Zugriffstoken, um Cover-Art/Titelinformationen anzuzeigen und Wiedergabebefehle zu senden (Play/Pause, Skip, Lautstärke, Playlists, Suche usw.). Dieser Server wird von dir (oder einem von dir gewählten Dritten) betrieben — er wird nicht vom Entwickler betrieben und ist für den Entwickler nicht zugänglich. Wie dieser Server mit den dort verarbeiteten Daten umgeht, richtet sich nach dessen eigener Konfiguration, nicht nach dieser Erklärung.
-
-### Update-Prüfung
-
-Beim Start, etwa alle 24 Stunden sowie beim Klick auf "Nach Updates suchen" in den Einstellungen sendet die App eine unauthentifizierte `GET`-Anfrage an die öffentliche Releases-API von GitHub (`api.github.com`), um die aktuell verfügbare Versionsnummer abzufragen. Dabei werden keine Konto-, Geräte- oder Nutzungsdaten übermittelt, abgesehen von dem, was jede HTTP-Anfrage grundsätzlich mit sich bringt (z. B. deine IP-Adresse, die von der Infrastruktur GitHubs verarbeitet wird, nicht vom Entwickler). Siehe dazu die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 
 ### Feedback (nur wenn du es sendest)
 
