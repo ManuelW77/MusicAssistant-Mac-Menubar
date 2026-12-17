@@ -105,40 +105,6 @@ mv "dist/MA Menubar.app" /Applications/
 
 `run` and `app` sign by default with the local certificate `Apple Development: Manuel Weiser (469HR6FMTH)` from the keychain (see `SIGN_IDENTITY` in the `Makefile`). On a machine without that certificate, fall back to ad-hoc signing with `make app SIGN_IDENTITY=-`.
 
-## Signed releases (GitHub Actions)
-
-The repo is mirrored to GitHub in addition to Gitea (`origin`) (`github` remote, https://github.com/ManuelW77/MusicAssistant-Mac-Menubar). Pushing a `vX.Y.Z` tag there (or a manual trigger) runs `.github/workflows/release.yml`: builds via `make app`, signs with a **Developer ID Application** certificate, notarizes with Apple (`notarytool`), and attaches a drag-to-Applications `.dmg` (`make dmg`) to a new GitHub release — Gatekeeper no longer shows a warning on other Macs.
-
-Locally, the `.dmg` can also be generated separately after a `make app`:
-
-```
-make dmg
-```
-
-Versioning follows [SemVer](https://semver.org/), starting at `v1.0.0`. On a tag push, the workflow automatically takes the tag as `CFBundleShortVersionString` (tag without the leading `v`) and the GitHub Actions run number as `CFBundleVersion` (build number) — `App/Info.plist` doesn't need to be edited by hand for this.
-
-**Branch model**: `devel` is the working branch (goes to Gitea `origin/devel`), `main` is a pure release mirror — it's only updated during a release and then pushed to both `origin` **and** `github`. To cut a release:
-
-```
-git checkout main
-git merge devel
-make release              # patch bump, e.g. 1.0.0 -> 1.0.1
-make release BUMP=minor   # minor bump
-make release BUMP=v2.0.0  # explicit version
-```
-
-`scripts/release.sh` refuses to run unless you're on `main` with a clean working tree, asks for confirmation before pushing, then pushes `main` + the new tag to both remotes — the tag push to GitHub triggers the sign-and-notarize workflow. Called with no arguments (`make release`), it first shows the current version and then prompts interactively for `major`/`minor`/`patch` (empty input defaults to `patch`); with an explicit `BUMP=...` that prompt is skipped.
-
-For this, the following repo secrets need to be set once (`gh secret set NAME --repo ManuelW77/MusicAssistant-Mac-Menubar -b"…"`, run this yourself — the certificate/credentials are never entered anywhere else):
-
-| Secret | Source |
-|---|---|
-| `MACOS_CERTIFICATE_P12_BASE64` | Export a Developer ID Application certificate + private key from Keychain Access as `.p12`, then `base64 -i certificate.p12` |
-| `MACOS_CERTIFICATE_PASSWORD` | The password set during the `.p12` export |
-| `KEYCHAIN_PASSWORD` | Any password, only used for the temporary CI keychain, e.g. `openssl rand -base64 24` |
-| `DEVELOPER_ID_IDENTITY` | The exact identity string, e.g. `Developer ID Application: Manuel Weiser (TEAMID)` (see `security find-identity -v -p codesigning`) |
-| `NOTARY_KEY_ID` / `NOTARY_ISSUER_ID` / `NOTARY_KEY_P8_BASE64` | App Store Connect → Users and Access → Integrations → App Store Connect API: create a key (role "Developer" is sufficient), download the `.p8` once and `base64 -i AuthKey_XXXX.p8` |
-
 ## Protocol verification against a real server
 
 The Music Assistant WebSocket API isn't fully documented; `Tools/VerifyConnection` checks connect/auth/player list against a real server without building the UI:
