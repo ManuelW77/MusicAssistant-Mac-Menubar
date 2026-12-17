@@ -73,15 +73,16 @@ MAS_APP_BUNDLE := dist/appstore/$(APP_NAME).app
 MAS_PKG_PATH := dist/appstore/$(APP_NAME).pkg
 
 # Baut die Mac-App-Store-Variante: gleiche Entitlements wie `make app` (App
-# Sandbox war hier schon immer aktiv), aber mit dem MAS_BUILD-Compile-Flag,
-# eingebettetem Provisioning Profile und Store-Distribution-Zertifikaten statt dem Development- bzw. Developer-ID-Zertifikat.
+# Sandbox war hier schon immer aktiv), aber mit eingebettetem Provisioning
+# Profile und Store-Distribution-Zertifikaten statt dem Development- bzw.
+# Developer-ID-Zertifikat.
 # Erzeugt ein .pkg statt .app+DMG, da App Store Connect .pkg-Uploads erwartet.
 appstore:
 	@if [ -z "$(MAS_APP_SIGN_IDENTITY)" ] || [ -z "$(MAS_INSTALLER_SIGN_IDENTITY)" ]; then \
 		echo "MAS_APP_SIGN_IDENTITY und MAS_INSTALLER_SIGN_IDENTITY müssen gesetzt sein (3rd Party Mac Developer Application/Installer aus dem Apple-Developer-Portal)."; \
 		exit 1; \
 	fi
-	swift build -c release -Xswiftc -DMAS_BUILD
+	swift build -c release
 	rm -rf "$(MAS_APP_BUNDLE)"
 	mkdir -p "$(MAS_APP_BUNDLE)/Contents/MacOS"
 	cp .build/release/MAMenubar "$(MAS_APP_BUNDLE)/Contents/MacOS/MAMenubar"
