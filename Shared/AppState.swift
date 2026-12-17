@@ -68,10 +68,6 @@ public final class AppState {
         selectedPlayerID = id
     }
 
-    public private(set) var updateInfo: UpdateChecker.UpdateInfo?
-    public private(set) var lastUpdateCheckDate: Date?
-    public private(set) var isCheckingForUpdate = false
-
     /// Rein lokaler Pending-Zustand für den Play/Pause-Button: der Server
     /// meldet keinen "buffering"-Zwischenstatus (PlaybackState kennt nur
     /// idle/paused/playing/unknown), daher wird hier optimistisch beim
@@ -116,9 +112,7 @@ public final class AppState {
     private var supervisorTask: Task<Void, Never>?
     private var reconnectAttempt = 0
     private var providerIconCache: [String: String] = [:]
-    private var updateCheckTask: Task<Void, Never>?
     private var progressTickTask: Task<Void, Never>?
-    private static let updateCheckInterval: Double = 24 * 60 * 60
 
     private static let backoffSchedule: [Double] = [1, 2, 4, 8, 16, 30]
     private static let progressTickInterval: Double = 0.5
@@ -156,50 +150,6 @@ public final class AppState {
         stop()
         reconnectAttempt = 0
         start()
-    }
-
-    /// Startet die Update-Check-Schleife (24h-Rhythmus + Sofort-Check beim
-    /// Start). Bewusst unabhängig von start()/stop()/restart() — der
-    /// MA-Verbindungs-Lifecycle, an Server-URL/Token gekoppelt — damit ein
-    /// Neuverbinden (z.B. nach Speichern neuer Zugangsdaten) den Update-Status
-    /// nicht zurücksetzt.
-    ///
-    /// No-op im Mac-App-Store-Build (`MAS_BUILD`, gesetzt via
-    /// `make appstore`/`-Xswiftc -DMAS_BUILD`): ein eigener Update-Mechanismus
-    /// außerhalb des Stores verstößt gegen Apples Review-Richtlinien, dort
-    /// übernimmt der Store selbst die Update-Benachrichtigung.
-    public func startUpdateChecks() {
-        #if MAS_BUILD
-        return
-        #else
-        guard updateCheckTask == nil else { return }
-        UpdateNotifier.requestAuthorizationIfNeeded()
-        updateCheckTask = Task { await runUpdateCheckLoop() }
-        #endif
-    }
-
-    private func runUpdateCheckLoop() async {
-        while !Task.isCancelled {
-            await checkForUpdate()
-            try? await Task.sleep(for: .seconds(Self.updateCheckInterval))
-        }
-    }
-
-    /// Auch für den manuellen "Nach Updates suchen"-Button im Settings-Dialog.
-    public func checkForUpdate() async {
-        isCheckingForUpdate = true
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
-        updateInfo = await UpdateChecker.checkForUpdate(currentVersion: version)
-        lastUpdateCheckDate = Date()
-        isCheckingForUpdate = false
-
-        // Nur einmal pro entdeckter Version benachrichtigen, nicht bei jedem
-        // 24h-Hintergrund-Check erneut, solange die Version nicht installiert
-        // wurde (siehe lastNotifiedUpdateVersion).
-        if let updateInfo, settings.lastNotifiedUpdateVersion != updateInfo.latestVersion {
-            UpdateNotifier.notify(version: updateInfo.latestVersion, language: uiLanguage)
-            settings.lastNotifiedUpdateVersion = updateInfo.latestVersion
-        }
     }
 
     private func runSupervised() async {

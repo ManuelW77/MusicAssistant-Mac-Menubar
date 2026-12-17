@@ -103,8 +103,6 @@ public enum L10n {
         case about
         case developer
         case githubRepo
-        case checkForUpdates
-        case upToDate
         case serverURL
         case tokenFooter
         case testConnection
@@ -120,9 +118,6 @@ public enum L10n {
         // AppDelegate Kontextmenü
         case settingsEllipsis
         case quit
-
-        // UpdateNotifier (lokale Benachrichtigung)
-        case updateAvailableTitle
 
         // Feedback-Formular
         case feedbackMenuItem

@@ -73,10 +73,8 @@ MAS_APP_BUNDLE := dist/appstore/$(APP_NAME).app
 MAS_PKG_PATH := dist/appstore/$(APP_NAME).pkg
 
 # Baut die Mac-App-Store-Variante: gleiche Entitlements wie `make app` (App
-# Sandbox war hier schon immer aktiv), aber mit dem MAS_BUILD-Compile-Flag
-# (deaktiviert den GitHub-Update-Checker, siehe AppState.startUpdateChecks()/
-# SettingsView.swift), eingebettetem Provisioning Profile und Store-Distribution-
-# Zertifikaten statt dem Development- bzw. Developer-ID-Zertifikat.
+# Sandbox war hier schon immer aktiv), aber mit dem MAS_BUILD-Compile-Flag,
+# eingebettetem Provisioning Profile und Store-Distribution-Zertifikaten statt dem Development- bzw. Developer-ID-Zertifikat.
 # Erzeugt ein .pkg statt .app+DMG, da App Store Connect .pkg-Uploads erwartet.
 appstore:
 	@if [ -z "$(MAS_APP_SIGN_IDENTITY)" ] || [ -z "$(MAS_INSTALLER_SIGN_IDENTITY)" ]; then \

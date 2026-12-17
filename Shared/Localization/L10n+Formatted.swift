@@ -71,27 +71,6 @@ public extension L10n {
         ], detail, language)
     }
 
-    static func versionAvailable(_ version: String, _ language: Language) -> String {
-        format([
-            .cs: "Je dostupná verze {0}",
-            .da: "Version {0} er tilgængelig",
-            .de: "Version {0} verfügbar",
-            .en: "Version {0} available",
-            .es: "Versión {0} disponible",
-            .fi: "Versio {0} saatavilla",
-            .fr: "Version {0} disponible",
-            .hr: "Dostupna je verzija {0}",
-            .it: "Versione {0} disponibile",
-            .nb: "Versjon {0} tilgjengelig",
-            .nl: "Versie {0} beschikbaar",
-            .pl: "Dostępna wersja {0}",
-            .pt: "Versão {0} disponível",
-            .sk: "Je dostupná verzia {0}",
-            .sl: "Na voljo je različica {0}",
-            .sv: "Version {0} tillgänglig",
-        ], version, language)
-    }
-
     /// Pluralformen: Slawische Sprachen (cs/sk/pl/sl/hr) haben mehrere Formen;
     /// Rest unterscheidet nur 1 / andere Zahlen.
     static func connectedPlayersFound(_ count: Int, _ language: Language) -> String {
@@ -180,24 +159,4 @@ public extension L10n {
         ], detail, language)
     }
 
-    static func updateAvailableBody(_ version: String, _ language: Language) -> String {
-        format([
-            .cs: "Je dostupná verze {0}. Kliknutím otevřete Nastavení.",
-            .da: "Version {0} er tilgængelig. Klik for at åbne Indstillinger.",
-            .de: "Version {0} ist verfügbar. Klicken, um die Einstellungen zu öffnen.",
-            .en: "Version {0} is available. Click to open Settings.",
-            .es: "La versión {0} está disponible. Haz clic para abrir Ajustes.",
-            .fi: "Versio {0} on saatavilla. Avaa Asetukset napsauttamalla.",
-            .fr: "La version {0} est disponible. Cliquez pour ouvrir les Réglages.",
-            .hr: "Dostupna je verzija {0}. Klikni za otvaranje Postavki.",
-            .it: "La versione {0} è disponibile. Fai clic per aprire Impostazioni.",
-            .nb: "Versjon {0} er tilgjengelig. Klikk for å åpne Innstillinger.",
-            .nl: "Versie {0} is beschikbaar. Klik om Instellingen te openen.",
-            .pl: "Dostępna jest wersja {0}. Kliknij, aby otworzyć Ustawienia.",
-            .pt: "A versão {0} está disponível. Clique para abrir os Ajustes.",
-            .sk: "Je dostupná verzia {0}. Kliknutím otvoríte Nastavenia.",
-            .sl: "Na voljo je različica {0}. Klikni za odpiranje Nastavitev.",
-            .sv: "Version {0} är tillgänglig. Klicka för att öppna Inställningar.",
-        ], version, language)
-    }
 }

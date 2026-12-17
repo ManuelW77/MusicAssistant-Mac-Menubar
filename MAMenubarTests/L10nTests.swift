@@ -69,11 +69,9 @@ struct L10nTests {
                 L10n.reconnecting(attempt: 3, language),
                 L10n.connectionFailed("X", language),
                 L10n.playerListLoadFailed("X", language),
-                L10n.versionAvailable("1.2.3", language),
                 L10n.connectedPlayersFound(5, language),
                 L10n.addedToPlaylist("X", language),
                 L10n.genericError("X", language),
-                L10n.updateAvailableBody("1.2.3", language),
             ]
             for string in strings {
                 #expect(!string.isEmpty)

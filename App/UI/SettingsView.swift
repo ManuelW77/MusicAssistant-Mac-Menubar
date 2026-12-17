@@ -22,7 +22,7 @@ struct SettingsView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
     }
 
-    private static let repositoryURL = URL(string: "https://github.com/\(UpdateChecker.repository)")!
+    private static let repositoryURL = URL(string: "https://github.com/ManuelW77/MusicAssistant-Mac-Menubar")!
 
     var body: some View {
         TabView {
@@ -48,10 +48,6 @@ struct SettingsView: View {
             // wird. SettingsLink öffnet das Fenster, kümmert sich aber nicht
             // selbst um App-Aktivierung.
             WindowActivation.windowDidAppear()
-            // Kein Task { await checkForUpdates() } mehr nötig — die
-            // Hintergrund-Update-Check-Schleife (AppState.startUpdateChecks())
-            // hat beim App-Start bereits einen Check gemacht, dieses Fenster
-            // liest nur noch den geteilten Status.
         }
         .onDisappear {
             // Wieder zur reinen Menüleisten-App ohne Dock-Icon zurückschalten,
@@ -104,59 +100,11 @@ struct SettingsView: View {
                     FeedbackWindowController.shared.show()
                 }
                 .buttonStyle(.glass)
-
-                // Im Mac-App-Store-Build (MAS_BUILD) übernimmt der Store die
-                // Update-Benachrichtigung — ein eigener Update-Check/Prompt
-                // ist dort nicht zulässig, siehe AppState.startUpdateChecks().
-                #if !MAS_BUILD
-                HStack {
-                    Button(appState.t(.checkForUpdates)) {
-                        Task { await appState.checkForUpdate() }
-                    }
-                    .buttonStyle(.glass)
-                    .disabled(appState.isCheckingForUpdate)
-
-                    if appState.isCheckingForUpdate {
-                        ProgressView()
-                            .controlSize(.small)
-                    }
-
-                    updateStatusLabel
-                }
-                #endif
             }
         }
         .formStyle(.grouped)
         .padding(.top, 8)
     }
-
-    #if !MAS_BUILD
-    @ViewBuilder
-    private var updateStatusLabel: some View {
-        if appState.isCheckingForUpdate {
-            EmptyView()
-        } else if let info = appState.updateInfo {
-            Link(destination: info.url) {
-                Label(L10n.versionAvailable(info.latestVersion, appState.uiLanguage), systemImage: "arrow.down.circle.fill")
-            }
-            .font(.caption)
-
-            if let notes = info.releaseNotes, !notes.isEmpty {
-                ScrollView {
-                    Text(notes)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(maxHeight: 80)
-            }
-        } else if appState.lastUpdateCheckDate != nil {
-            Label(appState.t(.upToDate), systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
-                .font(.caption)
-        }
-    }
-    #endif
 
     private var launchAtLoginBinding: Binding<Bool> {
         Binding(
